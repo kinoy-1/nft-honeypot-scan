@@ -78,10 +78,27 @@ cast --version
 
 ### 3. Clone repo ini
 
+Jalankan dari folder home (`cd ~` dulu). Kalau muncul error
+`destination path already exists`, folder sisa clone gagal harus
+dihapus dulu: `rm -rf nft-honeypot-scan`, lalu ulangi clone.
+
+```bash
+cd ~
+```
+
 ```bash
 git clone https://github.com/kinoy-1/nft-honeypot-scan.git
+```
+
+```bash
 cd nft-honeypot-scan
 ```
+
+```bash
+ls
+```
+
+`ls` harus menampilkan `README.md`, `bot.mjs`, `scan.mjs`, `setup.mjs`.
 
 ### 4. Setup dan jalankan bot
 Jalankan wizard setup, tempel token dari BotFather saat diminta.
