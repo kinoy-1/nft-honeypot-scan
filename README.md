@@ -118,7 +118,19 @@ Kalau muncul `bot jalan, polling...`, bot sudah hidup. Buka bot-mu di
 Telegram, kirim `/start`, lalu kirim link mint atau alamat kontrak.
 
 ### 5. Biar bot jalan terus (systemd)
-Buat file `/etc/systemd/system/nft-scan-bot.service`:
+Bagian ini supaya bot menyala sendiri lagi kalau VPS restart atau
+bot crash. Lewati dulu juga boleh, bot tetap jalan selama
+`node bot.mjs` tidak dimatikan.
+
+Buat file service-nya:
+
+```bash
+nano /etc/systemd/system/nft-scan-bot.service
+```
+
+Tempel isi ini ke dalam nano. Sesuaikan `WorkingDirectory` dengan
+folder tempat `bot.mjs` berada (cek dengan perintah `pwd` di folder
+itu):
 
 ```ini
 [Unit]
@@ -128,6 +140,7 @@ After=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=/root/nft-honeypot-scan
+Environment=PATH=/root/.foundry/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/usr/bin/node bot.mjs
 Restart=always
 RestartSec=5
@@ -136,15 +149,33 @@ RestartSec=5
 WantedBy=multi-user.target
 ```
 
-Sesuaikan `WorkingDirectory` dengan lokasi clone-mu. Lalu:
+Simpan di nano: tekan `Ctrl+O`, lalu `Enter`, lalu keluar dengan
+`Ctrl+X`.
+
+Muat ulang systemd:
 
 ```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now nft-scan-bot
-sudo systemctl status nft-scan-bot
+systemctl daemon-reload
 ```
 
-Bot akan menyala sendiri lagi kalau VPS restart atau bot crash.
+Nyalakan bot dan aktifkan supaya jalan tiap VPS menyala:
+
+```bash
+systemctl enable --now nft-scan-bot
+```
+
+Cek statusnya, harus tertulis `active (running)`:
+
+```bash
+systemctl status nft-scan-bot
+```
+
+Kalau perintah `systemctl` error (VPS sandbox gratis kadang tidak
+punya systemd), jalankan bot di latar belakang saja:
+
+```bash
+nohup node bot.mjs > bot.log 2>&1 &
+```
 
 ### 6. Update alat
 ```bash
