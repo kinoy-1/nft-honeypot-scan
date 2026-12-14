@@ -106,6 +106,11 @@ Wizard memverifikasi token ke Telegram lalu menyimpannya di `.env`:
 
 ```bash
 node setup.mjs
+```
+
+Sesudah wizard selesai dan token tersimpan, jalankan bot-nya:
+
+```bash
 node bot.mjs
 ```
 
