@@ -27,7 +27,7 @@ node scan.mjs https://opensea.io/collection/nama-koleksi
 node scan.mjs 0xAlamatKontrak
 ```
 
-## Tutorial lengkap pasang bot Telegram di VPS
+## Tutorial pasang bot Telegram di VPS
 
 ### 1. Buat bot di Telegram
 1. Buka Telegram, cari **@BotFather**.
@@ -52,20 +52,11 @@ foundryup
 cast --version
 ```
 
-### 3. Clone repo ini (privat)
-Repo ini privat, jadi clone butuh login GitHub. Cara paling gampang
-pakai GitHub CLI:
-
-```bash
-gh auth login
-gh repo clone kinoy-1/nft-honeypot-scan
-cd nft-honeypot-scan
-```
-
-Atau pakai Personal Access Token GitHub sebagai password saat git clone:
+### 3. Clone repo ini
 
 ```bash
 git clone https://github.com/kinoy-1/nft-honeypot-scan.git
+cd nft-honeypot-scan
 ```
 
 ### 4. Jalankan bot
@@ -122,7 +113,3 @@ sudo systemctl restart nft-scan-bot
 - Scan gagal untuk satu kontrak: RPC chain-nya mungkin sedang sibuk,
   coba lagi beberapa menit. RPC BSC bisa diganti lewat env `BSC_RPC`.
 
-## Riwayat
-Dibuat 14 Des 2026 sesudah dua honeypot nyata malam itu:
-Brilhante (salesPaused tersembunyi, tradableUpTo 306) dan avantart
-(transfer validator wallet biasa, semua transfer revert).
