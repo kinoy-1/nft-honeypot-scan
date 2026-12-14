@@ -5,8 +5,15 @@ import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-if (!TOKEN) { console.error('TELEGRAM_BOT_TOKEN belum diset'); process.exit(1); }
+import fs from 'node:fs';
+let TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+if (!TOKEN) {
+  try {
+    const env = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '.env'), 'utf8');
+    TOKEN = env.match(/TELEGRAM_BOT_TOKEN=(.+)/)?.[1]?.trim();
+  } catch {}
+}
+if (!TOKEN) { console.error('Token belum ada. Jalankan dulu: node setup.mjs'); process.exit(1); }
 const API = `https://api.telegram.org/bot${TOKEN}`;
 const here = path.dirname(fileURLToPath(import.meta.url));
 

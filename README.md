@@ -59,9 +59,13 @@ git clone https://github.com/kinoy-1/nft-honeypot-scan.git
 cd nft-honeypot-scan
 ```
 
-### 4. Jalankan bot
+### 4. Setup dan jalankan bot
+Jalankan wizard setup, tempel token dari BotFather saat diminta.
+Wizard memverifikasi token ke Telegram lalu menyimpannya di `.env`:
+
 ```bash
-TELEGRAM_BOT_TOKEN=<token-dari-botfather> node bot.mjs
+node setup.mjs
+node bot.mjs
 ```
 
 Kalau muncul `bot jalan, polling...`, bot sudah hidup. Buka bot-mu di
@@ -78,7 +82,6 @@ After=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=/root/nft-honeypot-scan
-Environment=TELEGRAM_BOT_TOKEN=<token-dari-botfather>
 ExecStart=/usr/bin/node bot.mjs
 Restart=always
 RestartSec=5
@@ -105,7 +108,7 @@ sudo systemctl restart nft-scan-bot
 ```
 
 ### Masalah umum
-- `TELEGRAM_BOT_TOKEN belum diset`: token belum dimasukkan saat menjalankan.
+- `Token belum ada`: jalankan `node setup.mjs` dulu.
 - Bot tidak membalas: cek `sudo systemctl status nft-scan-bot` dan
   `journalctl -u nft-scan-bot -n 50`.
 - `cast: command not found`: Foundry belum terpasang atau PATH belum
