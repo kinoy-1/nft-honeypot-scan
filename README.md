@@ -38,17 +38,42 @@ node scan.mjs 0xAlamatKontrak
    jangan dibagikan ke siapa pun dan jangan ditulis di GitHub.
 
 ### 2. Siapkan VPS
-Butuh: Node.js 18+ dan Foundry `cast`.
+Butuh: Node.js 18+ dan Foundry `cast`. Jalankan perintah di bawah
+satu per satu, jangan digabung, supaya kalau ada yang error langsung
+ketahuan di langkah mana. Kalau `node --version` sudah keluar versi
+18 ke atas, lewati bagian Node.js.
+
+Cek Node.js:
 
 ```bash
-# Node.js (Ubuntu/Debian)
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt-get install -y nodejs git
+node --version
+```
 
-# Foundry (cast)
+Install Node.js 22 (Ubuntu/Debian, sebagai root tanpa sudo):
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+```
+
+```bash
+apt-get install -y nodejs git
+```
+
+Install Foundry:
+
+```bash
 curl -L https://foundry.paradigm.xyz | bash
-source ~/.bashrc
+```
+
+```bash
+export PATH="$PATH:/root/.foundry/bin"
+```
+
+```bash
 foundryup
+```
+
+```bash
 cast --version
 ```
 
